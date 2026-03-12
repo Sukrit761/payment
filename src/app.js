@@ -1,16 +1,25 @@
-const express = require('express')
-const cookieParser = require('cookie-parser')
+require('dotenv').config()
 
-const authRouter = require("../routes/auth.route")
-const accountRouter = require("../routes/account.routes")
-const transactionRouter = require("../routes/transaction.routes")
-const app = express()
+const app = require('./src/app')
+const connectDB = require('./src/config/db')
 
-app.use(express.json())
-app.use(cookieParser())
+connectDB()
 
-app.use("/api/auth", authRouter)
-app.use("/api/account", accountRouter)
-app.use("/api/transaction", transactionRouter)
+// Root route
+app.get("/", (req, res) => {
+  res.send("Payment Backend API Running 🚀")
+})
 
-module.exports = app
+// Health check route
+app.get("/health", (req, res) => {
+  res.json({
+    service: "payment-backend",
+    status: "running"
+  })
+})
+
+const PORT = process.env.PORT || 3000
+
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`)
+})
