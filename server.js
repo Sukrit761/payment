@@ -5,8 +5,17 @@ const connectDB = require('./src/config/db')
 
 connectDB()
 
+// Root route
 app.get("/", (req, res) => {
   res.send("Payment Backend API Running 🚀")
+})
+
+// Health check route
+app.get("/health", (req, res) => {
+  res.json({
+    service: "payment-backend",
+    status: "running"
+  })
 })
 
 const PORT = process.env.PORT || 3000
